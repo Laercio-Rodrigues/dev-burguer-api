@@ -25,16 +25,22 @@ routes.post('/session', SessionController.store);
 
 
 routes.use(authMiddleware);
-routes.post('/products', adminMiddleware, upload.single('file'), ProductsController.store);
+routes.post(
+'/products', 
+adminMiddleware, 
+upload.single('file'), 
+ProductsController.store);
 
 routes.get('/products', ProductsController.index);
 
-routes.put('/products/:id', adminMiddleware, upload.single('file'), ProductsController.update);
+routes.put(
+'/products/:id', 
+adminMiddleware, 
+upload.single('file'), 
+ProductsController.update);
 
+routes.post('/categories', adminMiddleware, upload.single('file'), CategoryController.store);
 
-
-
-routes.post('/categories', adminMiddleware, CategoryController.store);
 routes.get('/categories', CategoryController.index);
 
 export default routes;

@@ -14,10 +14,11 @@ class CategoryController {
     }
 
     const { name } = request.body;
+    const { filename } = request.file;
 
     const existingCategory = await Category.findOne({
       where: {
-        name
+        name,
       }
     })
 
@@ -27,6 +28,7 @@ class CategoryController {
     
     const newCategory = await Category.create({
       name,
+      path: filename,
     });
 
     return response.status(201).json(newCategory);
