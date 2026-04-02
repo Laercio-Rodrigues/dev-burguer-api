@@ -39,7 +39,17 @@ adminMiddleware,
 upload.single('file'), 
 ProductsController.update);
 
-routes.post('/categories', adminMiddleware, upload.single('file'), CategoryController.store);
+routes.post(
+'/categories', 
+adminMiddleware, 
+upload.single('file'), 
+CategoryController.store);
+
+routes.put(
+'/categories/:id', 
+adminMiddleware, 
+upload.single('file'), 
+CategoryController.update);
 
 routes.get('/categories', CategoryController.index);
 
