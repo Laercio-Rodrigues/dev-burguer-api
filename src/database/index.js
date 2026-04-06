@@ -1,4 +1,5 @@
 import { Sequelize } from 'sequelize';
+import mongoose from 'mongoose';
 import Category from '../app/models/Category.js';
 import Products from '../app/models/Products.js';
 import User from '../app/models/User.js';
@@ -9,6 +10,7 @@ const models = [User, Products, Category];
 class Database {
   constructor() {
     this.init();
+    this.mongo();
   }
 
   init() {
@@ -19,6 +21,10 @@ class Database {
       .map(
         (model) => model.associate && model.associate(this.connection.models),
       );
+  }
+
+  mongo() {
+    this.mongooseConnection = mongoose.connect('mongodb://localhost:27017/devburguer')
   }
 }
 
