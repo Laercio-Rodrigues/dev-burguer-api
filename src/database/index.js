@@ -1,5 +1,5 @@
-import { Sequelize } from 'sequelize';
 import mongoose from 'mongoose';
+import { Sequelize } from 'sequelize';
 import Category from '../app/models/Category.js';
 import Products from '../app/models/Products.js';
 import User from '../app/models/User.js';
@@ -24,7 +24,9 @@ class Database {
   }
 
   mongo() {
-    this.mongooseConnection = mongoose.connect('mongodb://localhost:27017/devburguer')
+    this.mongooseConnection = mongoose.connect(
+      'mongodb://localhost:27017/devburguer',
+    );
   }
 }
 
