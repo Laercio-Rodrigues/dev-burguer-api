@@ -5,9 +5,9 @@ import OrderController from './app/controllers/OrderController.js';
 import ProductsController from './app/controllers/ProductsController.js';
 import SessionController from './app/controllers/SessionController.js';
 import UserController from './app/controllers/UserController.js';
+import adminMiddleware from './app/middlewares/admin.js';
+import authMiddleware from './app/middlewares/auth.js';
 import multerConfig from './config/multer.cjs';
-import adminMiddleware from './middlewares/admin.js';
-import authMiddleware from './middlewares/auth.js';
 
 // Métodos HTTP ->
 /*
@@ -22,35 +22,38 @@ const routes = new Router();
 const upload = multer(multerConfig);
 
 routes.post('/users', UserController.store);
-routes.post('/session', SessionController.store);
-
+routes.post('/sessions', SessionController.store);
 
 routes.use(authMiddleware);
 routes.post(
-'/products', 
-adminMiddleware, 
-upload.single('file'), 
-ProductsController.store);
+  '/products',
+  adminMiddleware,
+  upload.single('file'),
+  ProductsController.store,
+);
 
 routes.get('/products', ProductsController.index);
 
 routes.put(
-'/products/:id', 
-adminMiddleware, 
-upload.single('file'), 
-ProductsController.update);
+  '/products/:id',
+  adminMiddleware,
+  upload.single('file'),
+  ProductsController.update,
+);
 
 routes.post(
-'/categories', 
-adminMiddleware, 
-upload.single('file'), 
-CategoryController.store);
+  '/categories',
+  adminMiddleware,
+  upload.single('file'),
+  CategoryController.store,
+);
 
 routes.put(
-'/categories/:id', 
-adminMiddleware, 
-upload.single('file'), 
-CategoryController.update);
+  '/categories/:id',
+  adminMiddleware,
+  upload.single('file'),
+  CategoryController.update,
+);
 
 routes.get('/categories', CategoryController.index);
 
