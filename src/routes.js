@@ -54,9 +54,10 @@ CategoryController.update);
 
 routes.get('/categories', CategoryController.index);
 
-routes.post(
-'/Orders', 
-adminMiddleware, 
-OrderController.store);
+routes.post('/Orders', OrderController.store);
+
+routes.get('/Orders', OrderController.index);
+
+routes.put('/orders/:id', adminMiddleware, OrderController.update);
 
 export default routes;
