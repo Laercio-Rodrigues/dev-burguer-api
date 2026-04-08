@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import CategoryController from './app/controllers/CategoryController.js';
+import OrderController from './app/controllers/OrderController.js';
 import ProductsController from './app/controllers/ProductsController.js';
 import SessionController from './app/controllers/SessionController.js';
 import UserController from './app/controllers/UserController.js';
@@ -52,5 +53,10 @@ upload.single('file'),
 CategoryController.update);
 
 routes.get('/categories', CategoryController.index);
+
+routes.post(
+'/Orders', 
+adminMiddleware, 
+OrderController.store);
 
 export default routes;
