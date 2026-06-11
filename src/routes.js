@@ -21,10 +21,12 @@ const routes = new Router();
 
 const upload = multer(multerConfig);
 
-routes.post('/users', UserController.store);
-routes.post('/sessions', SessionController.store);
+routes.post('/users', UserController.store); // Cadastro
+routes.post('/sessions', SessionController.store); // Login
 
-routes.use(authMiddleware);
+
+routes.use(authMiddleware); // será chamada por todas as rotas ABAIXO
+
 routes.post(
   '/products',
   adminMiddleware,
