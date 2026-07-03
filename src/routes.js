@@ -4,6 +4,7 @@ import CategoryController from './app/controllers/CategoryController.js';
 import OrderController from './app/controllers/OrderController.js';
 import ProductsController from './app/controllers/ProductsController.js';
 import SessionController from './app/controllers/SessionController.js';
+import CreatePaymentIntentController from './app/controllers/stripe/CreatePaymentIntentController.js'
 import UserController from './app/controllers/UserController.js';
 import adminMiddleware from './app/middlewares/admin.js';
 import authMiddleware from './app/middlewares/auth.js';
@@ -57,12 +58,17 @@ routes.put(
   CategoryController.update,
 );
 
-routes.get('/categories', CategoryController.index);
+routes.get(
+  '/categories', 
+  CategoryController.index
+);
 
 routes.post('/Orders', OrderController.store);
 
 routes.get('/Orders', OrderController.index);
 
 routes.put('/orders/:id', adminMiddleware, OrderController.update);
+
+routes.post('create-payent-intent', CreatePaymentIntentController.store)
 
 export default routes;
