@@ -69,6 +69,6 @@ routes.get('/Orders', OrderController.index);
 
 routes.put('/orders/:id', adminMiddleware, OrderController.update);
 
-routes.post('create-payent-intent', CreatePaymentIntentController.store)
+routes.post('/create-payment-intent', CreatePaymentIntentController.store)
 
 export default routes;
