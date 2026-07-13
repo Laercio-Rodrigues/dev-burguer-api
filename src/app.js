@@ -1,11 +1,15 @@
-import cors from 'cors'
+import cors from 'cors';
 import express from 'express';
 import fileRouteConfig from './config/fileRoutes.cjs';
 import routes from './routes.js';
-import 'dotenv/config'
+import 'dotenv/config';
 const app = express();
 
-app.use(cors())
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
