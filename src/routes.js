@@ -4,7 +4,7 @@ import CategoryController from './app/controllers/CategoryController.js';
 import OrderController from './app/controllers/OrderController.js';
 import ProductsController from './app/controllers/ProductsController.js';
 import SessionController from './app/controllers/SessionController.js';
-import CreatePaymentIntentController from './app/controllers/stripe/CreatePaymentIntentController.js'
+import CreatePaymentIntentController from './app/controllers/stripe/CreatePaymentIntentController.js';
 import UserController from './app/controllers/UserController.js';
 import adminMiddleware from './app/middlewares/admin.js';
 import authMiddleware from './app/middlewares/auth.js';
@@ -24,7 +24,6 @@ const upload = multer(multerConfig);
 
 routes.post('/users', UserController.store); // Cadastro
 routes.post('/sessions', SessionController.store); // Login
-
 
 routes.use(authMiddleware); // será chamada por todas as rotas ABAIXO
 
@@ -58,10 +57,7 @@ routes.put(
   CategoryController.update,
 );
 
-routes.get(
-  '/categories', 
-  CategoryController.index
-);
+routes.get('/categories', CategoryController.index);
 
 routes.post('/Orders', OrderController.store);
 
@@ -69,6 +65,6 @@ routes.get('/Orders', OrderController.index);
 
 routes.put('/orders/:id', adminMiddleware, OrderController.update);
 
-routes.post('/create-payment-intent', CreatePaymentIntentController.store)
+routes.post('/create-payment-intent', CreatePaymentIntentController.store);
 
 export default routes;
