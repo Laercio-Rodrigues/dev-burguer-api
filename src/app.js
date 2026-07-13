@@ -2,7 +2,7 @@ import cors from 'cors'
 import express from 'express';
 import fileRouteConfig from './config/fileroutes.cjs';
 import routes from './routes.js';
-
+import 'dotenv/config'
 const app = express();
 
 app.use(cors())
