@@ -11,7 +11,8 @@ class Category extends Model {
           type: Sequelize.VIRTUAL,
           get() {
             const backendUrl =
-              process.env.VITE_BASE_URL || 'http://localhost:3001';
+              process.env.BACKEND_URL ||
+              'https://dev-burguer-backend.lqnshx.easypanel.host';
             return `${backendUrl}/category-file/${this.path}`;
           },
         },
