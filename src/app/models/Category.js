@@ -6,10 +6,13 @@ class Category extends Model {
       {
         name: Sequelize.STRING,
         path: Sequelize.STRING,
+        // Dentro de Category.js (se houver o campo url)
         url: {
           type: Sequelize.VIRTUAL,
           get() {
-            return `http://localhost:3001/category-file/${this.path}`;
+            const backendUrl =
+              process.env.VITE_BASE_URL || 'http://localhost:3001';
+            return `${backendUrl}/category-file/${this.path}`;
           },
         },
       },

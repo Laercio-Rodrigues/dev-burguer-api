@@ -11,7 +11,9 @@ class Product extends Model {
         url: {
           type: Sequelize.VIRTUAL,
           get() {
-            return `http://localhost:3001/product-file/${this.path}`;
+            // AJUSTE AQUI: Se existir uma URL de ambiente ele usa ela, se não, usa o localhost padrão
+            const backendUrl = process.env.VITE_BASE_URL || 'http://localhost:3001';
+            return `${backendUrl}/product-file/${this.path}`;
           },
         },
       },

@@ -5,11 +5,16 @@ import routes from './routes.js';
 import 'dotenv/config';
 const app = express();
 
+// MELHORIA AQUI: Configuração robusta para liberar arquivos estáticos
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
   }),
 );
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -17,8 +22,9 @@ app.get('/', (_req, res) => {
   res.status(200).send('OK');
 });
 
-app.use('/product-file', fileRouteConfig);
-app.use('/category-file', fileRouteConfig);
+// Se o erro continuar nas rotas de arquivo, podemos aplicar o cors direto nelas também:
+app.use('/product-file', cors(), fileRouteConfig);
+app.use('/category-file', cors(), fileRouteConfig);
 
 app.use(routes);
 
