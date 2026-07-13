@@ -10,4 +10,4 @@ COPY . .
 
 EXPOSE 3001
 
-CMD npx sequelize-cli db:migrate && npm run start
+CMD npx sequelize-cli db:migrate && exec node ./src/server.js
